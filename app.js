@@ -14,3 +14,22 @@ function agregarAmigo() {
 
   document.getElementById("resultado").innerHTML = "";
 }
+
+function sortearAmigo() {
+  const listaAmigos = document
+    .getElementById("listaAmigos")
+    .getElementsByTagName("li");
+  if (listaAmigos.length === 0) {
+    alert("No hay amigos en la lista para sortear.");
+    return;
+  }
+
+  const indiceAleatorio = Math.floor(Math.random() * listaAmigos.length);
+  const amigoSeleccionado = listaAmigos[indiceAleatorio].textContent;
+
+  const resultado = document.getElementById("resultado");
+  const resultadoAmigo = document.createElement("li");
+  resultadoAmigo.textContent = `El amigo sorteado secreto es: ${amigoSeleccionado}`;
+  resultado.appendChild(resultadoAmigo);
+  document.getElementById("listaAmigos").innerHTML = "";
+}
